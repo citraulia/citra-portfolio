@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import heroImg from './assets/hero.png'
+import heroImg from './assets/pas-foto.png'
 import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import './App.css'
@@ -240,25 +240,14 @@ function App() {
           </div>
 
           <div className="hero-visual">
-            <div className="visual-card">
-              <div className="visual-top">
-                <span className="status-dot" />
-                <span>PORTFOLIO / 2026</span>
-              </div>
-              <div className="visual-symbol">
-                <Workflow size={58} strokeWidth={1.2} />
-              </div>
-              <p className="visual-label">ANALYZE · DESIGN · DEVELOP</p>
-              <div className="visual-lines">
-                <span />
-                <span />
-                <span />
-              </div>
-              <div className="visual-footer">
-                <span>Problem Solver</span>
-                <span>01 / 03</span>
-              </div>
+            <div className="hero-photo-wrapper">
+              <img
+                src={heroImg}
+                alt="Profile photo"
+                className="hero-photo"
+              />
             </div>
+
             <div className="visual-decoration decoration-one" />
             <div className="visual-decoration decoration-two" />
           </div>
