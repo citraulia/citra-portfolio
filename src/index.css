@@ -317,14 +317,14 @@ button {
 }
 
 .decoration-one {
-  width: 300px;
-  height: 350px;
+  width: 340px;
+  height: 390px;
   transform: rotate(8deg);
 }
 
 .decoration-two {
-  width: 260px;
-  height: 300px;
+  width: 295px;
+  height: 340px;
   transform: rotate(-9deg);
   background: #f0f5fc;
 }
@@ -995,17 +995,91 @@ button {
 
 @media (max-width: 850px) {
   .hero {
-    grid-template-columns: 1fr;
-    padding-top: 70px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+    padding-top: 60px;
+    padding-bottom: 70px;
+  }
+
+  .hero-content {
+    display: contents;
+  }
+
+  .hero-content > .eyebrow {
+    order: 1;
+  }
+
+  .hero-content > h1 {
+    order: 2;
+  }
+
+  .hero-content > .hero-description {
+    order: 3;
   }
 
   .hero-visual {
-    display: none;
+    display: grid !important;
+    order: 4;
+    min-height: auto;
+    width: 100%;
+    margin-top: 10px;
+    place-items: center;
+  }
+
+  .hero-photo-wrapper {
+    width: min(65%, 260px);
+    aspect-ratio: 3 / 4;
+  }
+
+  .decoration-one {
+    width: 300px;
+    height: 350px;
+  }
+
+  .decoration-two {
+    width: 270px;
+    height: 310px;
+  }
+
+  .hero-content > .hero-actions {
+    order: 5;
+  }
+
+  .hero-content > .hero-interests {
+    order: 6;
+  }
+
+  .scroll-indicator {
+    order: 7;
   }
 
   .about-grid {
     grid-template-columns: 1fr;
     gap: 35px;
+  }
+
+  .projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .project-modal {
+    grid-template-columns: 1fr;
+    width: min(100%, 600px);
+  }
+
+  .modal-gallery {
+    min-height: 280px;
+    max-height: 400px;
+  }
+
+  .modal-image {
+    max-height: 400px;
+  }
+
+  .modal-content {
+    padding: 30px;
   }
 
   .contact-card {
@@ -1059,26 +1133,28 @@ button {
   }
 
   .hero {
-    min-height: auto;
-    padding-top: 65px;
-    padding-bottom: 100px;
+    gap: 20px;
+    padding-top: 45px;
+    padding-bottom: 60px;
   }
 
-  .hero h1 {
-    font-size: 42px;
-    letter-spacing: -1.7px;
+  .hero-visual {
+    margin-top: 5px;
   }
 
-  .hero-description {
-    font-size: 14px;
+  .hero-photo-wrapper {
+    width: min(70%, 220px);
+    border-radius: 20px;
   }
 
-  .hero-interests {
-    gap: 12px;
+  .decoration-one {
+    width: 250px;
+    height: 300px;
   }
 
-  .hero-interests span {
-    font-size: 10px;
+  .decoration-two {
+    width: 220px;
+    height: 260px;
   }
 
   .section {
@@ -1123,52 +1199,6 @@ button {
     font-size: 11px;
   }
 
-  .contact-card {
-    padding: 30px 24px;
-  }
-
-  .contact-actions {
-    gap: 18px;
-  }
-
-  .footer-content {
-    flex-wrap: wrap;
-    padding: 20px 0;
-  }
-
-  .footer p {
-    order: 3;
-    width: 100%;
-  }
-}
-
-/* RESPONSIVE PROJECTS */
-
-@media (max-width: 850px) {
-  .projects-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .project-modal {
-    grid-template-columns: 1fr;
-    width: min(100%, 600px);
-  }
-
-  .modal-gallery {
-    min-height: 280px;
-    max-height: 400px;
-  }
-
-  .modal-image {
-    max-height: 400px;
-  }
-
-  .modal-content {
-    padding: 30px;
-  }
-}
-
-@media (max-width: 650px) {
   .projects-grid {
     grid-template-columns: 1fr;
   }
@@ -1208,6 +1238,24 @@ button {
 
   .modal-actions {
     padding-top: 25px;
+  }
+
+  .contact-card {
+    padding: 30px 24px;
+  }
+
+  .contact-actions {
+    gap: 18px;
+  }
+
+  .footer-content {
+    flex-wrap: wrap;
+    padding: 20px 0;
+  }
+
+  .footer p {
+    order: 3;
+    width: 100%;
   }
 }
 
