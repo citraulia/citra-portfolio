@@ -447,8 +447,8 @@ function App() {
           <div className="container">
             <SectionHeading
               number="04"
-              title="Selected Projects"
-              subtitle="Beberapa proyek yang akan saya tampilkan dalam portofolio."
+              title="Projects"
+              subtitle="Beberapa proyek yang saya tampilkan dalam portofolio."
             />
 
             <div className="projects-grid">
