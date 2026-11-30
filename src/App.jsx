@@ -18,6 +18,8 @@ import {
   BriefcaseBusiness,
   ChevronRight,
   ChevronLeft,
+  FileText,
+  LayoutDashboard,
 } from "lucide-react";
 import "./index.css";
 
@@ -88,12 +90,12 @@ const experience = [
 const projects = [
   {
     title: "AI Face Detector",
-    category: "Machine Learning",
+    category: "Machine Learning & Android Development",
     description:
       "Aplikasi Android untuk mengklasifikasikan citra wajah asli dan hasil generasi AI menggunakan model ResNet-18 dengan Squeeze-and-Excitation Block.",
     details:
       "Proyek tugas akhir yang berfokus pada klasifikasi citra wajah asli dan hasil generasi AI. Model dikembangkan menggunakan PyTorch, dievaluasi dengan beberapa skenario pengujian, kemudian diintegrasikan ke aplikasi Android menggunakan ONNX Runtime.",
-    tools: ["PyTorch", "ResNet-18", "ONNX", "Kotlin"],
+    tools: ["Python", "PyTorch", "ResNet-18", "SE Block","ONNX", "Android Studio", "Kotlin"],
     images: [
       "/projects/ai-face-detector-1.png",
       "/projects/ai-face-detector-2.jpeg",
@@ -101,11 +103,11 @@ const projects = [
       "/projects/ai-face-detector-4.jpeg",
     ],
     code: "https://github.com/citraulia/AI-Face-Detector.git",
-    demo: "",
+    demo: "https://drive.google.com/file/d/14CmxNkUkk3iJnc8UsLU1JlUpzBY_YwIo/view?usp=drive_link",
   },
   {
     title: "Inventory Management System",
-    category: "Web Development",
+    category: "Web Development & System Analysis",
     description:
       "Sistem informasi inventaris berbasis web untuk membantu pengelolaan data barang, peminjaman, dan status aset.",
     details:
@@ -123,6 +125,7 @@ const projects = [
     ],
     code: "https://github.com/citraulia/Manajemen-Aset.git",
     demo: "",
+    design: "https://drive.google.com/file/d/1pTG_7CEKkqKwz1IaOTsdHNgihjiH6Dh_/view?usp=sharing",
   },
   {
     title: "Zomato Data Analysis",
@@ -138,6 +141,48 @@ const projects = [
     code: "",
     demo: "https://datastudio.google.com/reporting/fe578999-9164-4d93-baa4-a3053c29b304",
   },
+  {
+    title: "Bloodmoon Omen",
+    category: "System Analysis & UI Design",
+    description:
+      "Proyek pengembangan game yang berfokus pada analisis kebutuhan, perancangan alur permainan, desain antarmuka pengguna, serta pengujian fungsionalitas menggunakan metode Black-box Testing.",
+    details:
+      "Proyek akademik yang mencakup analisis kebutuhan dan perancangan alur interaksi pengguna sebagai dasar pengembangan game. Berkontribusi dalam pembuatan game flow, system design, dan UI wireframe, kemudian mengimplementasikan elemen visual berdasarkan rancangan ke dalam Unity. Proyek juga dilengkapi dengan pengujian fungsionalitas menggunakan metode Black-box Testing serta penyusunan dokumentasi.",
+    tools: ["Draw.io", "Unity"],
+    images: [
+      // Sesuaikan dengan nama file gambar proyek
+      "/projects/bloodmoon-omen-1.png",
+      "/projects/bloodmoon-omen-2.png",
+      "/projects/bloodmoon-omen-3.png",
+      "/projects/bloodmoon-omen-4.jpg",
+      "/projects/bloodmoon-omen-5.png",
+    ],
+    code: "",
+    demo: "",
+    design: "https://drive.google.com/file/d/1vWg1uuiycla4FPfPEQXpuT9KXjOWov-f/view?usp=sharing",
+  },
+  
+  {
+    title: "ARaloka: Aplikasi AR Alat Musik Nusantara",
+    category: "Augmented Reality & Android Development",
+    description:
+      "Aplikasi Augmented Reality (AR) untuk mengenalkan alat musik tradisional Nusantara melalui visualisasi objek 3D, informasi singkat, dan contoh suara alat musik secara interaktif.",
+    details:
+      "Proyek akademik mata kuliah Grafika Komputer yang bertujuan memperkenalkan alat musik tradisional Nusantara melalui teknologi Augmented Reality. Aplikasi dikembangkan secara mandiri menggunakan Unity, dengan fitur pemindaian gambar sebagai pemicu untuk menampilkan objek alat musik 3D pada kamera. Pengguna dapat mengakses informasi singkat mengenai alat musik serta memutar contoh suaranya melalui tombol interaktif. Proyek ini mencakup pengembangan aplikasi, integrasi objek 3D, implementasi fitur interaktif, serta pengujian fungsionalitas aplikasi pada perangkat Android.",
+    tools: ["Unity", "C#"],
+    images: [
+      "/projects/ARaloka-1.jpeg",
+      "/projects/ARaloka-2.jpeg",
+      "/projects/ARaloka-3.jpeg",
+      "/projects/ARaloka-4.jpeg",
+      "/projects/ARaloka-5.jpeg",
+    ],
+    code: "",
+    demo: "https://drive.google.com/drive/folders/1_aJLg4gBAxsC2HVNPdxMS73TEFJCfqIX?usp=sharing",
+    documentation: "",
+    design: "",
+  }
+
 ];
 
 function App() {
@@ -469,6 +514,30 @@ function App() {
                             Demo
                           </a>
                         )}
+
+                        {project.documentation && (
+                          <a
+                            href={project.documentation}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="project-link"
+                          >
+                            <FileText size={16} />
+                            Documentation
+                          </a>
+                        )}
+
+                        {project.design && (
+                          <a
+                            href={project.design}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="project-link"
+                          >
+                            <LayoutDashboard size={16} />
+                            Design
+                          </a>
+                        )}
                       </div>
 
                       <button
@@ -575,10 +644,34 @@ function App() {
                       href={selectedProject.demo}
                       target="_blank"
                       rel="noreferrer"
-                      className="button button-secondary"
+                      className="button button-primary"
                     >
                       Live Demo
                       <ArrowUpRight size={16} />
+                    </a>
+                  )}
+
+                  {selectedProject.documentation && (
+                    <a
+                      href={selectedProject.documentation}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="button button-primary"
+                    >
+                      <FileText size={16} />
+                      Documentation
+                    </a>
+                  )}
+
+                  {selectedProject.design && (
+                    <a
+                      href={selectedProject.design}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="button button-primary"
+                    >
+                      <LayoutDashboard size={16} />
+                      Design
                     </a>
                   )}
                 </div>
